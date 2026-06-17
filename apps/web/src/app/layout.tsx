@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { Geist_Mono, Manrope } from "next/font/google";
+import "./globals.css";
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin", "cyrillic"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "ТСЖ Королевские сосны | Service Desk",
+  description: "Корпоративный портал администратора для управления заявками",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="ru" className={`${manrope.variable} ${geistMono.variable}`}>
+      <body className="min-h-full antialiased">{children}</body>
+    </html>
+  );
+}
